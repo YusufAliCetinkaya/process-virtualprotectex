@@ -25,7 +25,6 @@ use windows_sys::Win32::System::Threading::{
 macro_rules! log_info { ($($arg:tt)*) => { println!("[INFO] {}", format_args!($($arg)*)) } }
 macro_rules! log_success { ($($arg:tt)*) => { println!("[+SUCCESS] {}", format_args!($($arg)*)) } }
 macro_rules! log_error { 
-    // GetLastError bir FFI çağrısıdır, makro içinde her zaman unsafe kullanılmalıdır.
     ($msg:expr) => { eprintln!("[!ERROR] {} (Win32 Error: {})", $msg, unsafe { GetLastError() }) }
 }
 
